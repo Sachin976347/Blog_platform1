@@ -1,0 +1,36 @@
+.edit-blog-container {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.edit-form {
+    background: #fff;
+    border-radius: 12px;
+    transition: 0.25s ease;
+}
+
+.edit-form:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .edit-blog-container {
+        padding: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .d-flex {
+        flex-direction: column;
+    }
+}

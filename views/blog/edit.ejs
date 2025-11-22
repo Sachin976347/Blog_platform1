@@ -1,0 +1,78 @@
+<%- layout("layouts/boilerplate.ejs") %>
+
+<div class="edit-blog-container">
+
+    <!-- Header -->
+    <h2 class="text-center fw-bold mb-2">✏️ Edit Blog</h2>
+    <p class="text-center text-muted mb-4">Update your blog details below.</p>
+
+    <!-- Form -->
+    <form 
+        method="POST" 
+        action="/blogs/<%= blog._id %>?_method=PUT" 
+        enctype="multipart/form-data"
+        class="edit-form shadow-sm p-4 rounded bg-white"
+    >
+
+        <!-- Title -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Blog Title</label>
+            <input 
+                type="text" 
+                name="title" 
+                value="<%= blog.title %>" 
+                class="form-control"
+                placeholder="Enter blog title"
+                required
+            >
+        </div>
+
+        <!-- Content -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Blog Content</label>
+            <textarea 
+                name="content" 
+                class="form-control" 
+                rows="6"
+                placeholder="Write your blog content..."
+                required
+            ><%= blog.content %></textarea>
+        </div>
+
+        <!-- CURRENT IMAGE PREVIEW -->
+        <div class="text-center mb-4">
+            <p class="fw-semibold mb-2 text-secondary">Current Blog Image</p>
+
+            <img 
+                src="<%= blog.image %>"
+                alt="Blog Image"
+                class="img-fluid rounded shadow-sm"
+                style="max-width: 280px; height: auto;"
+            >
+        </div>
+
+        <!-- NEW IMAGE INPUT -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Upload New Image (optional)</label>
+            <input 
+                type="file" 
+                name="image" 
+                class="form-control"
+            >
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-between mt-4">
+
+            <a href="/blogs/<%= blog._id %>" class="btn btn-outline-secondary">
+                ← Back
+            </a>
+
+            <button class="btn btn-primary px-4">
+                Update Blog
+            </button>
+
+        </div>
+
+    </form>
+</div>

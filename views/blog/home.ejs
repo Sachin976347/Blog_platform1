@@ -1,0 +1,40 @@
+<%- layout("layouts/boilerplate.ejs") %>
+
+<div class="home-container">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1 class="hero-title">Discover Inspiring Stories & Ideas</h1>
+        <p class="hero-subtitle">Read the latest blogs crafted just for you</p>
+        <a href="/blogs/new" class="hero-btn">+ Create New Blog</a>
+    </section>
+
+    <!-- Header -->
+    <div class="home-header">
+        <h2>Latest Blogs</h2>
+    </div>
+
+    <!-- Blog Grid -->
+    <div class="blog-grid">
+        <% blogs.forEach(blog => { %>
+            <a href="/blogs/<%= blog._id %>" class="blog-card">
+
+                <div class="blog-img">
+                    <img src="<%= blog.image%>" alt="blog-image">
+                </div>
+
+                <div class="blog-body">
+                    <h3><%= blog.title %></h3>
+                    <p>
+                        <% let text = blog.content || "" %>
+                        <%= text.length > 150 ? text.slice(0, 150) + "..." : text %>
+                    </p>
+                    <span class="read-more">Read More →</span>
+                </div>
+
+            </a>
+        <% }) %>
+    </div>
+
+</div>
+

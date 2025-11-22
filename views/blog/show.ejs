@@ -1,0 +1,41 @@
+<%- layout("layouts/boilerplate.ejs") %>
+
+<div class="blog-show-container">
+
+    <!-- HERO SECTION -->
+    <header class="blog-hero">
+        <h1 class="blog-title"><%= blog.title %></h1>
+
+        <div class="blog-meta">
+           <span>👤 By 
+                 <strong>
+                     <%= blog.author ? blog.author.username : "Admin" %>
+                </strong>
+            </span>
+
+            <span>📅 <%= blog.createdAt.toDateString() %></span>
+        </div>
+    </header>
+
+    <!-- FEATURED IMAGE -->
+    <div class="blog-image-wrapper">
+        <img src="<%= blog.image %>" alt="Blog Image" class="blog-image">
+    </div>
+
+    <!-- BLOG CONTENT -->
+    <article class="blog-content">
+        <p><%= blog.content %></p>
+    </article>
+
+    <!-- STICKY ACTION BAR -->
+    <div class="blog-actions">
+        <a href="/blogs/<%= blog._id %>/edit" class="action-btn edit-btn"> Edit</a>
+
+        <form method="POST" action="/blogs/<%= blog._id %>?_method=DELETE">
+            <button class="action-btn delete-btn">🗑 Delete</button>
+        </form>
+
+        <a href="/blogs" class="action-btn back-btn">← Back</a>
+    </div>
+
+</div>
