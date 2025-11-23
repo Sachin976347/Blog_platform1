@@ -1,31 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Blog App</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog App</title>
 
-<link rel="stylesheet" href="/css/home.css">
-<link rel="stylesheet" href="/css/new.css">
-<link rel="stylesheet" href="/css/navbar.css">
-<link rel="stylesheet" href="/css/show.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/show.css">
+  <link rel="stylesheet" href="/css/form.css">
 </head>
 
 <body>
 
-  <div class="main">
+  <!-- Navbar – appears only once -->
+  <%- include("../includes/navbar") %>
 
-    <!-- Navbar -->
-    <%- include("../includes/navbar") %>
+  <!-- Page Content -->
+  <main class="pt-4 pb-5">
+    <div class="container">
+      <%- body %>
+    </div>
+  </main>
 
-    <!-- Page Content -->
-    <%- body %>
+  <!-- Footer – appears only once -->
+  <%- include("../includes/footer") %>
 
-    <!-- Footer -->
-    <%- include("../includes/footer") %>
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-  </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

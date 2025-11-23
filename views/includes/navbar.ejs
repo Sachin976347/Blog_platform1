@@ -1,34 +1,54 @@
 <nav class="navbar navbar-expand-lg bg-white shadow-sm">
   <div class="container">
 
+    <!-- Brand -->
     <a class="navbar-brand fw-bold" href="/">Blogify</a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <!-- Toggler (hamburger) -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto">
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
 
-        <li class="nav-item"><a class="nav-link" href="/blogs">Home</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="/blogs">Home</a>
+        </li>
 
         <% if (user) { %>
-          <li class="nav-item"><a class="nav-link" href="/blogs/new">Create Blog</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="/blogs/new">Create Blog</a>
+          </li>
         <% } %>
+
+        <!-- Optional static links -->
+        <li class="nav-item d-none d-lg-block">
+          <a class="nav-link" href="/about">About</a>
+        </li>
 
       </ul>
 
-      <div class="ms-3">
-
+      <div class="ms-3 d-flex align-items-center">
         <% if (!user) { %>
           <a href="/users/login" class="btn btn-outline-primary btn-sm me-2">Login</a>
           <a href="/users/signup" class="btn btn-primary btn-sm">Sign Up</a>
         <% } else { %>
-          <a href="/users/logout" class="btn btn-danger btn-sm">Logout</a>
+          <!-- If you later pass username in res.locals, replace userId with username display -->
+          <form action="/users/logout" method="GET" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+          </form>
         <% } %>
-
       </div>
     </div>
-
   </div>
 </nav>

@@ -1,3 +1,4 @@
+// controller/blog.js
 const Blog = require("../models/Blog");
 const { cloudinary } = require("../config/cloudinary");
 
@@ -42,12 +43,12 @@ module.exports.createBlog = async (req, res) => {
     const blog = new Blog({
       title,
       content,
-      author: req.session.userId,
+      author: req.session.userId ? String(req.session.userId) : null,
     });
 
     if (req.file) {
-      blog.image = req.file.path;           // Cloudinary URL
-      blog.imageFilename = req.file.filename; // Cloudinary public_id
+      blog.image = req.file.path;              // Cloudinary URL
+      blog.imageFilename = req.file.filename;  // Cloudinary public_id
     }
 
     await blog.save();
@@ -58,7 +59,7 @@ module.exports.createBlog = async (req, res) => {
   }
 };
 
-// Show edit form
+// Show edit form (only author allowed)
 module.exports.editForm = async (req, res) => {
   try {
     const { id } = req.params;
@@ -68,6 +69,13 @@ module.exports.editForm = async (req, res) => {
       return res.redirect("/blogs");
     }
 
+    // Ownership check: only author can access edit form
+    const sessionUserId = req.session && req.session.userId ? String(req.session.userId) : null;
+    const blogAuthorId = blog.author ? String(blog.author) : null;
+    if (!sessionUserId || !blogAuthorId || sessionUserId !== blogAuthorId) {
+      return res.redirect(`/blogs/${id}`);
+    }
+
     res.render("blog/edit", { blog });
   } catch (err) {
     console.error("Edit form error:", err);
@@ -75,7 +83,7 @@ module.exports.editForm = async (req, res) => {
   }
 };
 
-// Update blog (with optional new image)
+// Update blog (with optional new image) — only author allowed
 module.exports.updateBlog = async (req, res) => {
   try {
     const { id } = req.params;
@@ -87,13 +95,25 @@ module.exports.updateBlog = async (req, res) => {
       return res.redirect("/blogs");
     }
 
+    // Ownership check
+    const sessionUserId = req.session && req.session.userId ? String(req.session.userId) : null;
+    const blogAuthorId = blog.author ? String(blog.author) : null;
+    if (!sessionUserId || !blogAuthorId || sessionUserId !== blogAuthorId) {
+      return res.redirect(`/blogs/${id}`);
+    }
+
+    // Apply updates
     blog.title = title;
     blog.content = content;
 
     if (req.file) {
       // delete old cloudinary image if present
       if (blog.imageFilename) {
-        await cloudinary.uploader.destroy(blog.imageFilename);
+        try {
+          await cloudinary.uploader.destroy(blog.imageFilename);
+        } catch (e) {
+          console.warn("Cloudinary delete warning (update):", e);
+        }
       }
 
       blog.image = req.file.path;
@@ -108,19 +128,32 @@ module.exports.updateBlog = async (req, res) => {
   }
 };
 
-// Delete blog + image
+// Delete blog + image — only author allowed
 module.exports.deleteBlog = async (req, res) => {
   try {
     const { id } = req.params;
 
     const blog = await Blog.findById(id);
 
-    if (blog) {
-      if (blog.imageFilename) {
-        await cloudinary.uploader.destroy(blog.imageFilename);
-      }
-      await Blog.findByIdAndDelete(id);
+    if (!blog) {
+      return res.redirect("/blogs");
     }
+
+    // Ownership check
+    const sessionUserId = req.session && req.session.userId ? String(req.session.userId) : null;
+    const blogAuthorId = blog.author ? String(blog.author) : null;
+    if (!sessionUserId || !blogAuthorId || sessionUserId !== blogAuthorId) {
+      return res.redirect(`/blogs/${id}`);
+    }
+
+    if (blog.imageFilename) {
+      try {
+        await cloudinary.uploader.destroy(blog.imageFilename);
+      } catch (e) {
+        console.warn("Cloudinary delete warning (delete):", e);
+      }
+    }
+    await Blog.findByIdAndDelete(id);
 
     res.redirect("/blogs");
   } catch (err) {

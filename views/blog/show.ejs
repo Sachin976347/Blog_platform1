@@ -2,40 +2,109 @@
 
 <div class="blog-show-container">
 
-    <!-- HERO SECTION -->
-    <header class="blog-hero">
-        <h1 class="blog-title"><%= blog.title %></h1>
+  <!-- HERO SECTION -->
+  <header class="blog-hero">
+    <h1 class="blog-title"><%= blog.title %></h1>
 
-        <div class="blog-meta">
-           <span>👤 By 
-                 <strong>
-                     <%= blog.author ? blog.author.username : "Admin" %>
-                </strong>
-            </span>
+    <div class="blog-meta">
+      <span>👤 By 
+        <strong>
+          <% 
+            const authorName = blog.author && blog.author.username
+              ? blog.author.username
+              : (blog.author ? String(blog.author) : "Admin");
+          %>
+          <%= authorName %>
+        </strong>
+      </span>
 
-            <span>📅 <%= blog.createdAt.toDateString() %></span>
-        </div>
-    </header>
-
-    <!-- FEATURED IMAGE -->
-    <div class="blog-image-wrapper">
-        <img src="<%= blog.image %>" alt="Blog Image" class="blog-image">
+      <span>📅 <%= blog.createdAt ? blog.createdAt.toDateString() : "" %></span>
     </div>
+  </header>
 
-    <!-- BLOG CONTENT -->
-    <article class="blog-content">
-        <p><%= blog.content %></p>
-    </article>
+  <!-- FEATURED IMAGE (click to open modal) -->
+  <div class="blog-image-wrapper">
+    <!-- NOTE: no anchor to the raw image — clicking triggers modal instead -->
+    <img
+      id="featuredImage"
+      src="<%= blog.image %>"
+      alt="<%= blog.title || 'Blog Image' %>"
+      class="blog-image"
+      loading="lazy"
+      role="button"
+      aria-label="Open image preview"
+    >
+  </div>
 
-    <!-- STICKY ACTION BAR -->
-    <div class="blog-actions">
-        <a href="/blogs/<%= blog._id %>/edit" class="action-btn edit-btn"> Edit</a>
+  <!-- BLOG CONTENT -->
+  <article class="blog-content">
+    <p><%= blog.content %></p>
+  </article>
 
-        <form method="POST" action="/blogs/<%= blog._id %>?_method=DELETE">
-            <button class="action-btn delete-btn">🗑 Delete</button>
-        </form>
+  <!-- STICKY ACTION BAR -->
+  <% 
+    const currentUserId = (typeof user !== "undefined" && user) ? String(user) : null;
+    const blogAuthorId = blog.author
+      ? (blog.author._id ? String(blog.author._id) : String(blog.author))
+      : null;
+  %>
 
-        <a href="/blogs" class="action-btn back-btn">← Back</a>
-    </div>
+  <div class="blog-actions">
+    <% if (currentUserId && blogAuthorId && currentUserId === blogAuthorId) { %>
+      <a href="/blogs/<%= blog._id %>/edit" class="action-btn edit-btn"> Edit</a>
+
+      <form method="POST" action="/blogs/<%= blog._id %>?_method=DELETE" style="display:inline;">
+        <button class="action-btn delete-btn">🗑 Delete</button>
+      </form>
+    <% } %>
+
+    <a href="/blogs" class="action-btn back-btn">← Back</a>
+  </div>
 
 </div>
+
+<!-- IMAGE MODAL (hidden by default) -->
+<div id="imageModal" class="image-modal" aria-hidden="true" role="dialog" aria-label="Image preview">
+  <div class="image-modal-content">
+    <button id="imageModalClose" class="image-modal-close" aria-label="Close preview">✕</button>
+    <img id="imageModalImg" src="" alt="Preview" />
+    <div class="image-modal-caption"><%= blog.title %></div>
+  </div>
+  <div id="imageModalBackdrop" class="image-modal-backdrop"></div>
+</div>
+
+<!-- Small script to open modal -->
+<script>
+  (function(){
+    const img = document.getElementById('featuredImage');
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('imageModalImg');
+    const closeBtn = document.getElementById('imageModalClose');
+    const backdrop = document.getElementById('imageModalBackdrop');
+
+    if (!img || !modal) return;
+
+    const openModal = () => {
+      modalImg.src = img.src;
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+    const closeModal = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      // clear src to stop downloading large images in some browsers
+      modalImg.src = '';
+    };
+
+    img.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+
+    // close on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  })();
+</script>
