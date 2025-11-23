@@ -1,0 +1,58 @@
+@'
+/* form.css - responsive styles for create/edit blog pages */
+
+/* Variables */
+:root{
+  --accent:#4b47d5;
+  --muted:#666;
+  --card-radius:12px;
+  --max-w:760px;
+}
+
+*{box-sizing:border-box}
+body{font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif; background:#fafafa; margin:0}
+
+/* Wrapper for new/edit forms */
+.new-blog-container,
+.edit-blog-container {
+  max-width: var(--max-w);
+  margin: 28px auto;
+  padding: 18px;
+}
+
+.form-wrapper, .edit-form {
+  background:#fff;
+  border-radius: var(--card-radius);
+  padding: 18px;
+  box-shadow: 0 8px 30px rgba(16,24,40,0.04);
+  border: 1px solid rgba(15,23,42,0.03);
+}
+
+/* Form controls */
+.form-wrapper h2, .edit-form h2 { margin-top:0; font-size:1.25rem; color:var(--accent); }
+.form-control { width:100%; padding:10px 12px; border-radius:8px; border:1px solid #ddd; font-size:0.98rem; }
+textarea.form-control{ min-height:140px; resize:vertical; }
+
+/* Buttons */
+.btn {
+  display:inline-block; padding:10px 14px; border-radius:8px; border:none; cursor:pointer; font-weight:600;
+}
+.btn-primary{ background:var(--accent); color:#fff; box-shadow: 0 8px 18px rgba(75,71,213,0.12); }
+.btn-success{ background:#22c55e; color:#fff; }
+
+/* Layout */
+.form-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.form-col { flex:1 1 220px; }
+
+/* Mobile first: full width buttons */
+@media (max-width:600px){
+  .btn{ width:100%; }
+}
+
+/* Larger screens: center the form and limit width of inputs */
+@media (min-width:800px){
+  .form-wrapper{ padding:28px; }
+  .form-control{ font-size:1rem; }
+  .btn{ width:auto; }
+}
+
