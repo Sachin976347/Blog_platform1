@@ -24,9 +24,7 @@ mongoose
   .connect(dbUrl)
   .then(() => {
     console.log("✅ DB Connected");
-    console.log("DB URL:", dbUrl);
-    console.log("Using DB:", mongoose.connection.name);
-    console.log("Host:", mongoose.connection.host);
+   
   })
   .catch(err => console.error("❌ DB Connection Error:", err));
 
